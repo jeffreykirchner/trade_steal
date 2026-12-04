@@ -163,6 +163,12 @@ def upload_parameter_set(v, session):
     v = eval(v.replace("null", "None"))
     #logger.info(v)       
 
+    for key in v:
+        if v[key] == "True":
+            v[key] = True
+        elif v[key] == "False":
+            v[key] = False
+            
     message = ps.from_dict(v)
 
     session.update_player_count()
