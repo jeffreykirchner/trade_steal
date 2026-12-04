@@ -106,7 +106,8 @@ class ParameterSet(models.Model):
 
             self.information_mode = new_ps.get("information_mode", globals.InformationModes.NONE)
 
-            self.instruction_set = InstructionSet.objects.get(label=new_ps.get("instruction_set")["label"])
+            instruction_sets = InstructionSet.objects.filter(label=new_ps.get("instruction_set")["label"])
+            self.instruction_set = instruction_sets.first() if instruction_sets.exists() else None
 
             self.reconnection_limit = new_ps.get("reconnection_limit", None)
 
